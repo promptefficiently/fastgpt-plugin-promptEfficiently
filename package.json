@@ -1,0 +1,24 @@
+{
+  "name": "prompt-efficiently",
+  "version": "0.1.0",
+  "description": "Rough usage estimates and shorter rewrites for AI prompts",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "fastgpt-plugin build --minify",
+    "build:dev": "fastgpt-plugin build",
+    "pack": "fastgpt-plugin pack",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastgpt-plugin/sdk-factory": "^1.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@fastgpt-plugin/cli": "^0.2.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18",
+    "@types/node": "^22"
+  }
+}
