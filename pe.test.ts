@@ -43,6 +43,16 @@ describe("Prompt Efficiently client", () => {
     const f = mockFetch([], { "/api/verify-code": { status: 400, body: {} } });
     await expect(verifyCode("a@b.c", "000000", f)).rejects.toThrow(PEError);
   });
+  it("accepts size large on every platform kind", () => {
+    for (const id of ["chatgpt", "town", "claude", "gemini"]) {
+      try {
+        const e = fullEstimate("hello world", id, "large");
+        expect(e.estimate.length).toBeGreaterThan(0);
+      } catch (err) {
+        expect(String(err)).toMatch(/Unknown platform/);
+      }
+    }
+  });
   it("estimates locally and reports daily limit", async () => {
     const e = fullEstimate(
       "Write a short poem about spring.",

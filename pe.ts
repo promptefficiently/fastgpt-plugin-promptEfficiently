@@ -29,6 +29,7 @@ async function request(
     res = await f(PE_ORIGIN + path, {
       method: data === undefined ? "GET" : "POST",
       headers,
+      signal: AbortSignal.timeout(20000),
       ...(data === undefined ? {} : { body: JSON.stringify(data) }),
     });
   } catch {
@@ -118,6 +119,7 @@ export function fullEstimate(
   size: string,
   planId?: string | null,
 ) {
+  if (size === "large") size = "big";
   const platform: any = (PLATFORMS as any[]).find((p) => p.id === platformId);
   if (!platform) throw new PEError("Unknown platform '" + platformId + "'.");
   const plan = planId
